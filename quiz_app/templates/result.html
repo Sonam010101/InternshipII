@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Quiz Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container large-container">
+
+    <div class="result-icon">
+        🏆
+    </div>
+
+    <h1>Quiz Completed!</h1>
+
+    <div class="score-box">
+
+        <h2>Your Score</h2>
+
+        <div class="score-number">
+            {{ score }} / {{ total }}
+        </div>
+
+    </div>
+
+    {% if score == total %}
+        <p class="result-message excellent">
+            Excellent! Perfect Score 🎉
+        </p>
+
+    {% elif score >= (total / 2) %}
+        <p class="result-message good">
+            Good Job! Keep Learning 🚀
+        </p>
+
+    {% else %}
+        <p class="result-message improve">
+            Keep Practicing 💪
+        </p>
+    {% endif %}
+
+    <h2>Answer Review</h2>
+
+    {% for item in results %}
+
+    <div class="question-card">
+
+        <h3>{{ item.question }}</h3>
+
+        <p>
+            <strong>Your Answer:</strong>
+            {{ item.selected }}
+        </p>
+
+        <p>
+            <strong>Correct Answer:</strong>
+            {{ item.correct }}
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+    <br>
+
+    <a href="/" class="btn create-btn">
+        Back To Home
+    </a>
+
+    <a href="/quiz_list" class="btn quiz-btn">
+        Take Another Quiz
+    </a>
+
+</div>
+
+</body>
+</html>

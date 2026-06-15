@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Create Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script>
+        function addQuestion() {
+            let container = document.getElementById("questions");
+
+            let html = `
+            <div class="question-card">
+                <h3>Question</h3>
+
+                <input type="text" name="question" placeholder="Enter question" required>
+
+                <input type="text" name="op1" placeholder="Option 1" required>
+
+                <input type="text" name="op2" placeholder="Option 2" required>
+
+                <input type="text" name="op3" placeholder="Option 3" required>
+
+                <input type="text" name="op4" placeholder="Option 4" required>
+
+                <input type="text" name="correct" placeholder="Correct Answer" required>
+            </div>
+            `;
+
+            container.insertAdjacentHTML("beforeend", html);
+        }
+    </script>
+
+</head>
+
+<body>
+
+<div class="container large-container">
+
+    <h1>Create Quiz</h1>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="title"
+            placeholder="Quiz Title"
+            required>
+
+        <div id="questions">
+
+            <div class="question-card">
+
+                <h3>Question 1</h3>
+
+                <input type="text" name="question" placeholder="Enter question" required>
+
+                <input type="text" name="op1" placeholder="Option 1" required>
+
+                <input type="text" name="op2" placeholder="Option 2" required>
+
+                <input type="text" name="op3" placeholder="Option 3" required>
+
+                <input type="text" name="op4" placeholder="Option 4" required>
+
+                <input type="text" name="correct" placeholder="Correct Answer" required>
+
+            </div>
+
+        </div>
+
+        <button type="button"
+                onclick="addQuestion()"
+                class="btn quiz-btn">
+            + Add Question
+        </button>
+
+        <button type="submit"
+                class="btn create-btn">
+            Create Quiz
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

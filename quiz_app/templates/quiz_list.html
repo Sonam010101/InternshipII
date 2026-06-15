@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Available Quizzes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Available Quizzes</h1>
+
+    {% if quizzes %}
+
+        {% for quiz in quizzes %}
+
+        <div class="quiz-card">
+
+            <h3>{{ quiz[1] }}</h3>
+
+            <a href="/quiz/{{ quiz[0] }}"
+               class="btn quiz-btn">
+                Start Quiz
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No quizzes available yet.</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

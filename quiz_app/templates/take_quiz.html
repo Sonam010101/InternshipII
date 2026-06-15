@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Take Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container large-container">
+
+    <h1>Take Quiz</h1>
+
+    <form method="POST">
+
+        {% for q in questions %}
+
+        <div class="question-card">
+
+            <h3>{{ loop.index }}. {{ q[2] }}</h3>
+
+            <label class="option-label">
+                <input type="radio" name="{{ q[0] }}" value="{{ q[3] }}" required>
+                {{ q[3] }}
+            </label>
+
+            <label class="option-label">
+                <input type="radio" name="{{ q[0] }}" value="{{ q[4] }}">
+                {{ q[4] }}
+            </label>
+
+            <label class="option-label">
+                <input type="radio" name="{{ q[0] }}" value="{{ q[5] }}">
+                {{ q[5] }}
+            </label>
+
+            <label class="option-label">
+                <input type="radio" name="{{ q[0] }}" value="{{ q[6] }}">
+                {{ q[6] }}
+            </label>
+
+        </div>
+
+        {% endfor %}
+
+        <button type="submit" class="btn quiz-btn">
+            Submit Quiz
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
